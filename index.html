@@ -1,285 +1,105 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>👑 Pronostics Miss France</title>
+<title>Pronostics Miss France</title>
 
 <style>
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
-}
-
 body{
-background:linear-gradient(135deg,#fff5fa,#fffdf7);
-color:#333;
-}
-
-header{
-background:linear-gradient(135deg,#d63384,#f7b500);
-color:white;
-text-align:center;
-padding:30px;
-box-shadow:0 2px 10px rgba(0,0,0,.15);
-}
-
-header h1{
-font-size:2.2rem;
-margin-bottom:10px;
-}
-
-header p{
-font-size:1rem;
+font-family:Arial, sans-serif;
+background:#f6f0f8;
+margin:0;
+padding:20px;
 }
 
 .container{
-max-width:1200px;
+max-width:1000px;
 margin:auto;
-padding:20px;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.15);
 }
 
-.card{
-background:white;
-padding:20px;
-border-radius:15px;
-margin-bottom:20px;
-box-shadow:0 4px 12px rgba(0,0,0,.1);
+h1{
+text-align:center;
+color:#c2185b;
 }
 
 h2{
-margin-bottom:15px;
-color:#d63384;
+margin-top:30px;
+color:#c2185b;
 }
 
-h3{
-margin-top:20px;
-margin-bottom:10px;
-}
-
-label{
-display:block;
-margin-top:10px;
-font-weight:bold;
-}
-
-input,
-select,
-textarea{
-
+input,select{
 width:100%;
-padding:10px;
-margin-top:5px;
+padding:12px;
+margin-bottom:10px;
 border:1px solid #ddd;
 border-radius:8px;
-
+box-sizing:border-box;
 }
 
 button{
-
-background:#d63384;
+background:#c2185b;
 color:white;
 border:none;
 padding:12px 20px;
 border-radius:8px;
 cursor:pointer;
-font-weight:bold;
-margin-top
-    <button onclick="addParticipant()">
-✅ Enregistrer le pronostic
-</button>
-
-<button
-class="reset-btn"
-onclick="resetGame()">
-
-🔄 Réinitialiser la partie
-
-</button>
-
-</div>
-
-<div class="card">
-
-<h2>Résultats officiels</h2>
-
-<label>👑 Miss France</label>
-
-<select id="officialWinner"></select>
-
-<label>🏆 Top 5 officiel</label>
-
-<div id="officialTop5"
-class="candidates-grid">
-</div>
-
-<label>⭐ Top 12 officiel</label>
-
-<div id="officialTop12"
-class="candidates-grid">
-</div>
-
-<button onclick="calculateScores()">
-
-📊 Calculer les scores
-
-</button>
-
-<p style="margin-top:15px;font-weight:bold">
-
-Barème :
-👑 Miss France = 50 pts |
-🏆 Top 5 = 15 pts |
-⭐ Top 12 = 5 pts
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>Participants</h2>
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>Nom</th>
-<th>Miss France</th>
-<th>Top 5</th>
-<th>Top 12</th>
-<th>Score</th>
-
-</tr>
-
-</thead>
-
-<tbody id="participantsTable">
-
-</tbody>
-
-</
-    function createCheckboxes(){
-
-const top5Container =
-document.getElementById(
-"top5Container"
-);
-
-const top12Container =
-document.getElementById(
-"top12Container"
-);
-
-const officialTop5 =
-document.getElementById(
-"officialTop5"
-);
-
-const officialTop12 =
-document.getElementById(
-"officialTop12"
-);
-
-candidates.forEach(candidate=>{
-
-top5Container.innerHTML += `
-
-<div class="candidate-item">
-
-<label>
-
-<input
-type="checkbox"
-class="top5-check"
-value="${candidate}">
-
-${candidate}
-
-</label>
-
-</div>
-
-`;
-
-top12Container.innerHTML += `
-
-<div class="candidate-item">
-
-<label>
-
-<input
-type="checkbox"
-class="top12-check"
-value="${candidate}">
-
-${candidate}
-
-</label>
-
-</div>
-
-`;
-
-officialTop5.innerHTML += `
-
-<div class="candidate-item">
-
-<label>
-
-<input
-type="checkbox"
-class="official-top5"
-value="${candidate}"
-    participants.push({
-
-name:name,
-winner:winner,
-top5:top5,
-top12:top12,
-score:0
-
-});
-
-saveData();
-
-renderTable();
-
-document.getElementById(
-"name"
-).value = "";
-
-document.getElementById(
-"winnerPrediction"
-).selectedIndex = 0;
-
-document
-.querySelectorAll(
-".top5-check"
-)
-.forEach(c=>c.checked=false);
-
-document
-.querySelectorAll(
-".top12-check"
-)
-.forEach(c=>c.checked=false);
-
-updateCounters();
-
-alert(
-"Pronostic enregistré !"
-);
-
+font-size:16px;
 }
 
-function calculateScores(){
+button:hover{
+background:#a0154c;
+}
 
-const 
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#c2185b;
+color:white;
+}
+
+.success{
+color:green;
+font-weight:bold;
+margin-top:15px;
+}
+
+.warning{
+color:red;
+font-weight:bold;
+margin-top:15px;
+}
+
+.rank1{
+background:#ffd700;
+}
+
+.rank2{
+background:#e0e0e0;
+}
+
+.rank3{
+background:#cd7f32;
+color:white;
+}
+
+</style>
+</head>
+
+<body
