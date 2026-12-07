@@ -1,1 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Pronostics Miss France</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ffe6f0,#fff5e6);
+    color:#333;
+}
+
+header{
+    text-align:center;
+    padding:30px;
+    background:#d63384;
+    color:white;
+}
+
+.container{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    background:#d63384;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#b0226d;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#f7d7e8;
+}
+
+.podium{
+    text-align:center;
+    font-size:22px;
+    margin-top:20px;
+}
+
+.gold{color:#d4af37;}
+.silver{color:#888;}
+.bronze{color:#cd7f32;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>👑 Pronostics Miss France 👑</h1>
+<p>Qui sera la prochaine Miss France ?</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Ajouter un participant</h2>
+
+<label>Nom</label>
+<input type="text" id="name">
+
+<label>Miss gagnante</label>
+<input type="text" id="winnerPrediction">
+
+<label>Top 5 (séparer par une virgule)</label>
+<input type="text" id="top5Prediction">
+
+<button onclick="addParticipant()">
+Ajouter le pronostic
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>Résultats officiels</h2>
+
+<label>Miss France</label>
+<input type="text" id="officialWinner">
+
+<label>Top 5 officiel</label>
+<input type="text" id="officialTop5">
+
+<button onclick="calculateScores()">
+Calculer les scores
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>Participants</h2>
+
+<table>
+<thead>
+<tr>
+<th>Participant</th>
+<th>Gagnante</th>
+<th>Top 5</th>
+<th>Score</th>
+</tr>
+</thead>
+
+<tbody id="participantsTable">
+</tbody>
+
+</table>
+
+</div>
+
+<div class="card">
+<h2>🏆 Classement</h2>
+<div id="leaderboard"></div>
+</div>
+
+</div>
+
+
+<script>
+
+let participants =
+JSON.parse(localStorage.getItem("participants")) || [];
+
+renderTable();
+
+function saveData(){
+localStorage.setItem(
+"participants",
+JSON.stringify(participants)
+);
+}
+
+function addParticipant(){
+
+let name =
+document.getElementById("name").value.trim();
+
+let winner =
+document.getElementById("winnerPrediction").value.trim();
+
+let top5 =
+document.getElementById("top5Prediction")
+.value
+.split(",")
+.map(x=>x.trim());
+
+if(name === "" || winner === ""){
+alert("Veuillez remplir les champs");
+return;
+}
+
+participants.push({
+name:name,
+winner:winner,
+top5:top5,
+score:0
+});
+
+saveData();
+renderTable();
+
+document.getElementById("name").value="";
+document.getElementById("winnerPrediction").value="";
+document.getElementById("top5Prediction").value="";
+}
+
+function renderTable(){
+
+const table =
+document.getElementById("participantsTable");
+
+table.innerHTML="";
+
+participants.forEach(p=>{
+
+table.innerHTML += `
+<tr>
+<td>${p.name}</td>
+<td>${p.winner}</td>
+<td>${p.top5.join(", ")}</td>
+<td>${p.score}</td>
+</tr>
+`;
+
+});
+
+renderLeaderboard();
+}
+
+function calculateScores(){
+
+const officialWinner =
+document.getElementById("officialWinner")
+.value.trim()
+.toLowerCase();
+
+const officialTop5 =
+document.getElementById("officialTop5")
+.value
+.split(",")
+.map(x=>x.trim().toLowerCase());
+
+participants.forEach(p=>{
+
+let score = 0;
+
+if(
+p.winner.toLowerCase() === officialWinner
+){
+score += 30;
+}
+
+p.top5.forEach(candidate=>{
+
+if(
+officialTop5.includes(
+candidate.toLowerCase()
+)
+){
+score += 10;
+}
+
+});
+
+p.score = score;
+
+});
+
+participants.sort((a,b)=>b.score-a.score);
+
+saveData();
+renderTable();
+}
+
+function renderLeaderboard(){
+
+const div =
+document.getElementById("leaderboard");
+
+if(participants.length===0){
+div.innerHTML="Aucun participant";
+return;
+}
+
+let html="";
+
+participants.forEach((p,index)=>{
+
+if(index===0){
+html += `<div class="podium gold">🥇 ${p.name} - ${p.score} pts</div>`;
+}
+else if(index===1){
+html += `<div class="podium silver">🥈 ${p.name} - ${p.score} pts</div>`;
+}
+else if(index===2){
+html += `<div class="podium bronze">🥉 ${p.name} - ${p.score} pts</div>`;
+}
+else{
+html += `<div class="podium">${index+1}. ${p.name} - ${p.score} pts</div>`;
+}
+
+});
+
+div.innerHTML = html;
+}
+
+</script>
+
+</body>
+</html>
